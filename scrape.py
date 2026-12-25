@@ -73,7 +73,7 @@ def load_previous():
     # JSON is needed to preserve earlier announcements across daily runs.
     for source in (PUBLISHED_JSON, OUTPUT):
         try:
-            if source.startswith('http'):
+            if str(source).startswith('http'):
                 r = SESSION.get(source, timeout=15)
                 r.raise_for_status()
                 data = r.json()
